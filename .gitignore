@@ -1,0 +1,13 @@
+/node_modules/
+/build/
+/dist/
+/src/**/*.js.gz
+/src/**/*.xxxx.js
+/src/test/**/*.----.js
+/src/test/tmp/
+/.nyc_output/
+/.config/env.ps1
+
+# Obsidian (project root is a vault)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
