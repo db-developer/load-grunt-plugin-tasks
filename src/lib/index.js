@@ -23,7 +23,8 @@ const plugins   = require( "./plugins" );
 /**
  *  Loads the tasks of the Grunt plugins that package.json of the working
  *  directory lists, each with `grunt.loadNpmTasks`. A plugin that is listed
- *  but not installed does not stop the call: Grunt reports it.
+ *  but not installed does not stop the call: Grunt reports it. Options that the
+ *  package does not know are ignored; one message names all of them (#9).
  *
  *  @alias   module:load-grunt-plugin-tasks
  *  @param   {grunt}                grunt          The Grunt runtime instance
@@ -47,6 +48,10 @@ const plugins   = require( "./plugins" );
  */
 module.exports = function loadPluginTasks( grunt, opts ) {
   const checked = options.toOptions( opts );
+  const unknown = options.getUnknownOptions( opts ).map(( name ) => `'${ name }'` );
+  if ( unknown.length > 0 ) {
+       grunt.log.writeln( `Warning: load-grunt-plugin-tasks ignores options that it does not know: ${ unknown.join( ", " )}. Check their spelling.` );
+  }
   const names   = plugins.findPlugins( grunt, plugins.loadPackage( process.cwd()), checked );
   names.forEach(( name ) => { grunt.loadNpmTasks( name ); });
   return names;

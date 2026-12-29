@@ -19,7 +19,7 @@ describe( "02.00.options.spec.js", function () {
   const options = require( "../../lib/options" );
 
   describe( "Testing exports of module 'options' (#1)", function () {
-    [ "toOptions", "toPattern", "toScope" ].forEach(( name ) => {
+    [ "getUnknownOptions", "toOptions", "toPattern", "toScope" ].forEach(( name ) => {
       it( `Function '${ name }' should exist`, function () {
           expect( options[ name ]).not.to.be( undefined  );
           expect( options[ name ]).not.to.be( null       );

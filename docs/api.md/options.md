@@ -12,6 +12,7 @@
     * [.SCOPE](#module_load-grunt-plugin-tasks/options.SCOPE) : <code>Array.&lt;string&gt;</code>
     * [.toPattern([value])](#module_load-grunt-plugin-tasks/options.toPattern) ⇒ <code>Array.&lt;string&gt;</code>
     * [.toScope([value])](#module_load-grunt-plugin-tasks/options.toScope) ⇒ <code>Array.&lt;string&gt;</code>
+    * [.getUnknownOptions([options])](#module_load-grunt-plugin-tasks/options.getUnknownOptions) ⇒ <code>Array.&lt;string&gt;</code>
     * [.toOptions([options])](#module_load-grunt-plugin-tasks/options.toOptions) ⇒ <code>Object</code>
 
 
@@ -66,11 +67,26 @@
 | [value] | <code>string</code>, <code>Array.&lt;string&gt;</code> | The value of the option `scope` |
 
 
+<br><a name="module_load-grunt-plugin-tasks/options.getUnknownOptions"></a>
+
+### load-grunt-plugin-tasks/options.getUnknownOptions([options]) ⇒ <code>Array.&lt;string&gt;</code>
+> Returns the names of the options that the package does not know, e.g.
+>  because of a typing error (#9). An option that is not set (`undefined`,
+>  `null`) is left out.
+
+**Returns**: <code>Array.&lt;string&gt;</code> - The names; empty if `options` is `null` or
+                                    `undefined`  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [options] | <code>Object</code> | The options of the caller |
+
+
 <br><a name="module_load-grunt-plugin-tasks/options.toOptions"></a>
 
 ### load-grunt-plugin-tasks/options.toOptions([options]) ⇒ <code>Object</code>
-> Returns the checked options with their defaults. Unknown options are
->  ignored.
+> Returns the checked options with their defaults. Unknown options are left
+>  out, see `getUnknownOptions`.
 
 **Returns**: <code>Object</code> - The patterns and
                                                    the fields of package.json  

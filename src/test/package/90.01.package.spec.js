@@ -12,12 +12,15 @@
  *  - the installed package: only lib/index.js, without dependencies
  *  - the peer dependency: resolved inside the empty project, in the version of
  *    the stage
- *  - the README examples: Gruntfile.js and Gruntfile.options.js
+ *  - the README examples: Gruntfile.js, Gruntfile.options.js and
+ *    tools/Gruntfile.js, a Gruntfile in a subfolder
+ *  - unknown options, which are named and ignored
  *  - a plugin that is not installed, with the message of Grunt
  *
  *//*
  *  Issues:
  *  - #1 feat: load the grunt plugins listed in package.json
+ *  - #9 feat: name unknown options in a message
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -91,6 +94,19 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
     it( "The second example of the README should load only the selected plugin (#1)", function () {
         const result = runGrunt( cwd, "--gruntfile", "Gruntfile.options.js" );
         expect( result.output ).to.contain( "loaded: grunt-contrib-clean\n" );
+        expect( result.status ).to.be( 0 );
+    });
+    it( "The example of the README for a Gruntfile in a subfolder should load the plugins of the project (#9)", function () {
+        const result = runGrunt( cwd, "--gruntfile", "tools/Gruntfile.js" );
+        expect( result.output ).to.contain( "Done." );
+        expect( result.status ).to.be( 0 );
+        // the paths of the tasks are relative to the subfolder again
+        expect( fs.readdirSync( path.join( cwd, "tools", "build" ))).to.eql([ "Gruntfile.js" ]);
+    });
+    it( "Unknown options should be named and ignored (#9)", function () {
+        const result = runGrunt( cwd, "--gruntfile", "Gruntfile.unknown.js" );
+        expect( result.output ).to.contain( "options that it does not know: 'patterns', 'config'." );
+        expect( result.output ).to.contain( "loaded: grunt-contrib-clean, grunt-contrib-copy\n" );
         expect( result.status ).to.be( 0 );
     });
     it( "A plugin that is not installed should be named by Grunt, and the others loaded (#1)", function () {

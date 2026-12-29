@@ -82,6 +82,22 @@ const names = require( "load-grunt-plugin-tasks" )( grunt, {
 moves the configuration of the tasks from the Gruntfile into one file per
 task. Both packages work together, in any order, and neither needs the other.
 
+### A Gruntfile in a subfolder
+
+`package.json` is read from the working directory, and Grunt makes the folder
+of the Gruntfile the working directory. With
+`grunt --gruntfile tools/Gruntfile.js`, this is `tools/`. If `package.json` is
+in its parent folder, change the working directory for the call:
+
+```javascript
+grunt.file.setBase( ".." );
+require( "load-grunt-plugin-tasks" )( grunt );
+grunt.file.setBase( "tools" );
+```
+
+The second call of `setBase()` keeps the paths of your tasks relative to
+`tools/`.
+
 ### Coming from load-grunt-tasks
 
 If your Gruntfile calls
@@ -89,10 +105,11 @@ If your Gruntfile calls
 options, or with `pattern` and `scope` only, change the name of the package
 in the `require` call. These points are different:
 
-- `package.json` is read from the working directory only, where Grunt also
-  looks for `node_modules`. Its parent folders are not searched.
+- `package.json` is read from the working directory only. Its parent folders
+  are not searched, see [a Gruntfile in a subfolder](#a-gruntfile-in-a-subfolder).
 - There is no option `config` and no option `requireResolution`; both are
-  ignored. Grunt finds plugins in the `node_modules` of parent folders itself.
+  ignored, and a message names them. Grunt finds plugins in the `node_modules`
+  of parent folders itself.
 - `scope` does not accept `bundledDependencies`. npm expects these packages
   in `dependencies` as well.
 - An invalid option value is an error, see [errors](#errors).
@@ -109,14 +126,21 @@ const names = require( "load-grunt-plugin-tasks" )( grunt, options );
 | `scope` | one of the default values, or an array of them | `[ "dependencies", "devDependencies", "peerDependencies", "optionalDependencies" ]` | The fields of `package.json` that are read. |
 
 `undefined` and `null` count as not set, also for `options` itself. Options
-the package does not know are ignored. The call returns the names of the
-plugins that it passed to `grunt.loadNpmTasks()`, each one once.
+the package does not know are ignored; one message names all of them, so that
+you notice a typing error. The call returns the names of the plugins that it
+passed to `grunt.loadNpmTasks()`, each one once.
 
 ### Patterns
+
+Grunt matches the patterns, so its
+[globbing patterns](https://gruntjs.com/configuring-tasks#globbing-patterns)
+apply: `*`, `?`, `**`, `{a,b}` and `!`.
 
 - `*` stands for any characters except `/`. The name of a scoped package
   such as `@scope/grunt-name` contains a `/`, so it needs a pattern of its
   own, as in the default.
+- `?` stands for a single character except `/`, and `{a,b}` for one of the
+  alternatives, e.g. `grunt-{contrib-*,eslint}`.
 - A pattern that starts with `!` excludes names. The patterns are applied in
   their order: start with what you want, then exclude.
 - Your patterns replace the default. A plugin with an unusual name needs all
@@ -181,7 +205,7 @@ The public interface of `load-grunt-plugin-tasks` is:
 Not part of the public interface:
 
 - the modules in `src/lib/` and the API documentation generated from them
-- the wording of the error messages
+- the wording of the messages
 
 Changes are classified as follows:
 

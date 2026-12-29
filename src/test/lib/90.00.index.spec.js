@@ -64,6 +64,34 @@ describe( "90.00.index.spec.js", function () {
         expect( grunt.fail.errorcount ).to.be( before + 1 );
         expect( grunt.task.exists( "installed" )).to.be( true );
     });
+    it( "should name all unknown options in one message, and ignore them (#9)", function () {
+        const folder = createProject( "unknown", { "grunt-unknown": "*" });
+        const before = [ grunt.fail.errorcount, grunt.fail.warncount ];
+        let   names;
+        const output = constants.outputOf( folder, grunt, () => {
+          names = loadPluginTasks( grunt, { patterns: "!grunt-unknown", config: "../package.json" });
+        });
+        expect( output ).to.be( "Warning: load-grunt-plugin-tasks ignores options that it does not know: 'patterns', 'config'. Check their spelling.\n" );
+        expect( names  ).to.eql([ "grunt-unknown" ]);
+        expect( [ grunt.fail.errorcount, grunt.fail.warncount ]).to.eql( before );
+    });
+    it( "should print nothing if all options are known (#9)", function () {
+        const folder = createProject( "known", { "grunt-known": "*" });
+        expect( constants.outputOf( folder, grunt, () => {
+          loadPluginTasks( grunt, { pattern: "grunt-*", scope: "devDependencies", config: undefined });
+        })).to.be( "" );
+    });
+    it( "should load the plugins of the parent folder after 'grunt.file.setBase()' (#9)", function () {
+        const folder = createProject( "parent", { "grunt-parent": "*" });
+        constants.createFolder( "parent/tools" );
+        expect( constants.runIn( `${ folder }/tools`, grunt, () => {
+          grunt.file.setBase( ".." );
+          const names = loadPluginTasks( grunt );
+          grunt.file.setBase( "tools" );
+          return names;
+        })).to.eql([ "grunt-parent" ]);
+        expect( grunt.task.exists( "parent" )).to.be( true );
+    });
     it( "should load nothing if an option is invalid", function () {
         const folder = createProject( "invalid", { "grunt-invalid": "*" });
         expect(() => { constants.runIn( folder, grunt, () => loadPluginTasks( grunt, { scope: "all" })); })

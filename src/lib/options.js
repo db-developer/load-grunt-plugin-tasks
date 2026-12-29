@@ -75,8 +75,24 @@ module.exports.toScope = function toScope( value ) {
 };
 
 /**
- *  Returns the checked options with their defaults. Unknown options are
- *  ignored.
+ *  Returns the names of the options that the package does not know, e.g.
+ *  because of a typing error (#9). An option that is not set (`undefined`,
+ *  `null`) is left out.
+ *
+ *  @function module:load-grunt-plugin-tasks/options.getUnknownOptions
+ *  @param   {Object}        [options] The options of the caller
+ *  @returns {Array<string>}           The names; empty if `options` is `null` or
+ *                                     `undefined`
+ */
+module.exports.getUnknownOptions = function getUnknownOptions( options ) {
+  return Object.entries( options ?? { })
+               .filter(([ name, value ]) => ! [ "pattern", "scope" ].includes( name ) && ( value ?? null ) !== null )
+               .map((   [ name ]        ) => name );
+};
+
+/**
+ *  Returns the checked options with their defaults. Unknown options are left
+ *  out, see `getUnknownOptions`.
  *
  *  @function module:load-grunt-plugin-tasks/options.toOptions
  *  @param   {Object}               [options]         The options of the caller

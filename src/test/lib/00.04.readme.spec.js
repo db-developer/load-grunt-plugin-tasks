@@ -13,6 +13,7 @@
  *//*
  *  Issues:
  *  - #1 feat: load the grunt plugins listed in package.json
+ *  - #9 feat: name unknown options in a message
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -33,7 +34,7 @@ const README     = fs.readFileSync( path.join( ROOT, "README.md" ), "utf8" );
 
 /** The empty project of 'grunt test_package': its files are the copies of the examples, and are run there. */
 const PROJECT    = "src/test/templates/package";
-const COPYFILES  = [ "Gruntfile.js", "Gruntfile.options.js" ].map(( file ) => `${ PROJECT }/${ file }` );
+const COPYFILES  = [ "Gruntfile.js", "Gruntfile.options.js", "tools/Gruntfile.js" ].map(( file ) => `${ PROJECT }/${ file }` );
 
 /** The blocks without a tested copy; each entry has to match exactly one block. */
 const EXCEPTIONS = [

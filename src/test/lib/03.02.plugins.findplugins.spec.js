@@ -58,6 +58,9 @@ describe( "03.02.plugins.findplugins.spec.js - Testing function 'findPlugins' of
     [ "only an excluded name",        { pattern: "!grunt-beta"                         }, [ ]                                           ],
     [ "no pattern",                   { pattern: [ ]                                   }, [ ]                                           ],
     [ "a pattern that matches Grunt", { pattern: "grunt*"                              }, [ "grunt-alpha", "grunt-beta", "grunt-delta" ]],
+    [ "alternatives in braces",       { pattern: "grunt-{alpha,delta}"                 }, [ "grunt-alpha", "grunt-delta" ]              ],
+    [ "a single character",           { pattern: "grunt-?eta"                          }, [ "grunt-beta" ]                              ],
+    [ "two stars across the scope",   { pattern: "**/grunt-*"                          }, [ "grunt-alpha", "grunt-beta", "@scope/grunt-gamma", "grunt-delta" ]],
     [ "one field",                    { scope: "devDependencies"                       }, [ "grunt-beta", "@scope/grunt-gamma" ]        ],
     [ "two fields",                   { scope: [ "dependencies", "optionalDependencies" ]}, [ "grunt-alpha", "grunt-delta" ]            ],
     [ "a pattern and a field",        { pattern: "grunt-*", scope: "peerDependencies"  }, [ "grunt-alpha" ]                             ]
