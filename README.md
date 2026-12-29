@@ -7,6 +7,7 @@
 [![jsdoc](https://img.shields.io/static/v1?label=jsdoc&message=%20api%20&color=blue)](https://jsdoc.app/)
 [![Built with Grunt](https://cdn.gruntjs.com/builtwith.svg)](https://gruntjs.com/)
 ![Build & Test](https://github.com/db-developer/load-grunt-plugin-tasks/actions/workflows/ci.yml/badge.svg)
+[![codecov](https://codecov.io/gh/db-developer/load-grunt-plugin-tasks/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/load-grunt-plugin-tasks)
 
 [\[BOTTOM\]](#contributing) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
