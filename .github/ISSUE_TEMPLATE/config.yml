@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/db-developer/load-grunt-plugin-tasks#readme
+    about: The README describes the options and the use of the package.
+# template version: 2026-12-23 14:05
