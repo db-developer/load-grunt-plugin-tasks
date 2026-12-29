@@ -89,7 +89,6 @@ jobs:
       - name: Publish to npm
         env:
           TAG: ${{ github.event.release.tag_name }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           # the file name follows from the repository and the release tag
           # "./" keeps npm from reading "dist/<file>" as a GitHub repository
