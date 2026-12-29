@@ -21,6 +21,7 @@ or no options.
 - One function reads `package.json`, finds the plugins by their names and
   loads them with `grunt.loadNpmTasks()`.
 - Invalid options and a `package.json` that cannot be loaded are errors.
+  Options that the package does not know are ignored; a message names them.
 - The packed package is tested with the current and with the lowest supported
   version of Grunt, including the examples of the README.
 
@@ -30,22 +31,11 @@ The README, section [versioning](../README.md#versioning), defines what a
 major, a minor and a patch release may change. Patch releases are not
 planned: they follow when a bug is fixed.
 
-| Version | Kind | Topic | State |
-| --- | --- | --- | --- |
-| 1.1.0 | minor | Unknown options | implemented, not released |
+None yet.
 
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
 
-📦 implemented, waiting for the release
-
 <!-- volatile end -->
-
-### 1.1.0: unknown options
-
-- 📦 **A message names options that the package does not know.** A typing error
-  such as `patterns`, or the option `config` of `load-grunt-tasks`, no longer
-  goes unnoticed. The options are still ignored, and no call fails
-  ([#9](https://github.com/db-developer/load-grunt-plugin-tasks/issues/9)).
 
 ## Known limits
 
