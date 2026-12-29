@@ -29,7 +29,7 @@ names) and `scope` (the dependency fields to read).
   `src/test/templates/project/`. The tests of the packed package live in
   `src/test/package/`, the files of their empty project in
   `src/test/templates/package/` (see `test_package` under "Commands"). Its
-  two Gruntfiles are the examples of the README.
+  Gruntfiles are the examples of the README, except `Gruntfile.unknown.js`.
 - The repository does not use itself: its own `Gruntfile.js` loads the
   plugins with `load-grunt-tasks` (see
   [design decisions](docs/design-decisions.md#addendum-decisions-of-this-project)).
@@ -81,10 +81,12 @@ Node.js 24 or later is required.
 
 ## Knowledge Expansion & Persistent Memory
 
-- The package uses only `grunt.file.match()` and `grunt.loadNpmTasks()`.
-  Check them in the installed package
-  (`node_modules/grunt/lib/grunt/file.js` and `task.js`) and at
-  `https://gruntjs.com/api/grunt.file` and `https://gruntjs.com/api/grunt`.
+- The package uses only `grunt.file.match()`, `grunt.loadNpmTasks()` and
+  `grunt.log.writeln()`. Check them in the installed packages
+  (`node_modules/grunt/lib/grunt/file.js` and `task.js`,
+  `node_modules/grunt-legacy-log/index.js`) and at
+  `https://gruntjs.com/api/grunt.file`, `https://gruntjs.com/api/grunt` and
+  `https://gruntjs.com/api/grunt.log`.
 
 ## Security & Guardrails
 

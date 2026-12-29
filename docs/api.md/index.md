@@ -13,7 +13,8 @@
 ### module.exports(grunt, [opts]) ⇒ <code>Array.&lt;string&gt;</code> ⏏
 > Loads the tasks of the Grunt plugins that package.json of the working
 >  directory lists, each with `grunt.loadNpmTasks`. A plugin that is listed
->  but not installed does not stop the call: Grunt reports it.
+>  but not installed does not stop the call: Grunt reports it. Options that the
+>  package does not know are ignored; one message names all of them (#9).
 
 **Alias:** `module:load-grunt-plugin-tasks`
 

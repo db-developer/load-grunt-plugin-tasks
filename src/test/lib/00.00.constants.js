@@ -1,8 +1,8 @@
 /**
  *  src/test/lib/00.00.constants.js: load-grunt-plugin-tasks
  *
- *  Shared folders of the tests, and a helper that writes files into the folder
- *  for temporary files.
+ *  Shared folders of the tests, and helpers: they write files into the folder
+ *  for temporary files, and run a function in another working directory.
  *
  *//*
  *  © 2026, db-developer.
@@ -30,6 +30,26 @@ module.exports.createFolder = function createFolder( name, files = { }) {
   fs.mkdirSync( folder, { recursive: true });
   Object.entries( files ).forEach(([ file, content ]) => { fs.writeFileSync( path.join( folder, file ), content ); });
   return folder;
+};
+
+/** Runs a function in another working directory, and returns the output of Grunt. */
+module.exports.outputOf = function outputOf( folder, grunt, run ) {
+  const cwd           = process.cwd();
+  const muted         = grunt.log.muted;
+  const { outStream } = grunt.log.options;
+  let   output        = "";
+  try {
+    process.chdir( folder );
+    grunt.log.muted             = false;
+    grunt.log.options.outStream = { write: ( text ) => { output += text; }};
+    run();
+    return output;
+  }
+  finally {
+    grunt.log.options.outStream = outStream;
+    grunt.log.muted             = muted;
+    process.chdir( cwd );
+  }
 };
 
 /** Runs a function in another working directory without output of Grunt, and returns its result. */

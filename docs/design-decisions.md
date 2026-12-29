@@ -289,9 +289,38 @@ the names and for finding `package.json` and the plugins.
 result of the patterns is the same: it was compared for the dependencies of
 the Grunt packages of db-developer.
 
-**Consequences:** `package.json` is read from the working directory only, as
-Grunt does with `node_modules`. How a missing plugin is reported, is up to
-Grunt.
+**Consequences:** How a missing plugin is reported, is up to Grunt.
+
+### `package.json` is read from the working directory only
+
+**Context:** `load-grunt-tasks` searches the parent folders for
+`package.json`, and its option `config` can name another file.
+
+**Decision:** The package reads `package.json` of the working directory. It
+searches no other folder and has no option for one.
+
+**Reason:** The rule is simple and predictable: the project is the folder that
+Grunt works in. A search could silently find the `package.json` of another
+project further up.
+
+**Consequences:** A Gruntfile in a subfolder changes the working directory for
+the call with `grunt.file.setBase()`; the README shows how.
+
+### Unknown options are named and ignored
+
+**Context:** An option with a typing error, or an option that only
+`load-grunt-tasks` has, changes nothing. The wrong plugins are loaded, or a
+task is missing.
+
+**Decision:** One message names all options that the package does not know. The
+call goes on without them. An option that is `null` or `undefined` counts as
+not set and is not named.
+
+**Reason:** No normal flow decides about an unknown option, so nobody would
+notice it. An error would stop Gruntfiles that work today.
+
+**Consequences:** The message is printed on every start of Grunt until the
+option is removed. An invalid value of a known option is still an error.
 
 ### The CI skips the tests if a change cannot affect them
 

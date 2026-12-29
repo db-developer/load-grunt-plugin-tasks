@@ -9,6 +9,7 @@
     * [.SCOPE](api.md/options.md#module_load-grunt-plugin-tasks/options.SCOPE) : <code>Array.&lt;string&gt;</code>
     * [.toPattern([value])](api.md/options.md#module_load-grunt-plugin-tasks/options.toPattern) ⇒ <code>Array.&lt;string&gt;</code>
     * [.toScope([value])](api.md/options.md#module_load-grunt-plugin-tasks/options.toScope) ⇒ <code>Array.&lt;string&gt;</code>
+    * [.getUnknownOptions([options])](api.md/options.md#module_load-grunt-plugin-tasks/options.getUnknownOptions) ⇒ <code>Array.&lt;string&gt;</code>
     * [.toOptions([options])](api.md/options.md#module_load-grunt-plugin-tasks/options.toOptions) ⇒ <code>Object</code>
 * [load-grunt-plugin-tasks/plugins](api.md/plugins.md#module_load-grunt-plugin-tasks/plugins)
     * [.NOPLUGINS](api.md/plugins.md#module_load-grunt-plugin-tasks/plugins.NOPLUGINS) : <code>Array.&lt;string&gt;</code>

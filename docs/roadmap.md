@@ -30,16 +30,28 @@ The README, section [versioning](../README.md#versioning), defines what a
 major, a minor and a patch release may change. Patch releases are not
 planned: they follow when a bug is fixed.
 
-None yet.
+| Version | Kind | Topic | State |
+| --- | --- | --- | --- |
+| 1.1.0 | minor | Unknown options | implemented, not released |
 
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
 
+📦 implemented, waiting for the release
+
 <!-- volatile end -->
+
+### 1.1.0: unknown options
+
+- 📦 **A message names options that the package does not know.** A typing error
+  such as `patterns`, or the option `config` of `load-grunt-tasks`, no longer
+  goes unnoticed. The options are still ignored, and no call fails
+  ([#9](https://github.com/db-developer/load-grunt-plugin-tasks/issues/9)).
 
 ## Known limits
 
 - `package.json` is read from the working directory, not from its parent
-  folders.
+  folders. A Gruntfile in a subfolder has to change the working directory for
+  the call.
 - All plugins are loaded on every start of Grunt, also those whose tasks do
   not run.
 - Newer versions of Node.js and Grunt are allowed without an upper bound,

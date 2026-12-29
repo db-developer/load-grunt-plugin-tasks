@@ -30,6 +30,18 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [1.1.0] - \<date\>
+
+### Added
+
+- A message names all options that the package does not know, e.g. because of
+  a typing error; they are still ignored (#9)
+
+### Changed
+
+- The README shows how a Gruntfile in a subfolder loads the plugins, and names
+  the globbing patterns that are supported (#9)
+
 ## [1.0.0] - 2026-12-29
 
 ### Added
