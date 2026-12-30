@@ -9,7 +9,7 @@
 ![Build & Test](https://github.com/db-developer/load-grunt-plugin-tasks/actions/workflows/ci.yml/badge.svg)
 [![codecov](https://codecov.io/gh/db-developer/load-grunt-plugin-tasks/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/load-grunt-plugin-tasks)
 
-[\[BOTTOM\]](#contributing) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
+[\[BOTTOM\]](#contributing) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
 [Overview](#overview) • [Features](#features) • [Quick Start](#quick-start) • [Usage](#usage) • [Configuration](#configuration) • [Scope](#what-this-package-does-not-do) • [Versioning](#versioning)
 
@@ -187,7 +187,6 @@ To avoid misunderstandings, `load-grunt-plugin-tasks` intentionally does
 - [Design decisions](docs/design-decisions.md) – Why the project deviates from common practice
 - [Obsidian](docs/obsidian.md) – The documentation as a vault
 - [AI Guidelines](AI.md) – About AI-assisted development in this repository
-- [Agents](AGENTS.md) – Project information to be used by AI agents
 - [License](LICENSE) – Full license text
 
 ## Versioning
@@ -232,4 +231,4 @@ Issues for a breaking change carry the label `breaking`.
 
 Contributions are welcome! Please check out the [Contribution Guidelines](docs/contributing.md) or open an issue on [GitHub](https://github.com/db-developer/load-grunt-plugin-tasks/issues).
 
-[\[TOP\]](#load-grunt-plugin-tasks) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
+[\[TOP\]](#load-grunt-plugin-tasks) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
