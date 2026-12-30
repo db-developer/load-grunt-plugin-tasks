@@ -30,6 +30,13 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [1.1.1] - \<date\>
+
+### Changed
+
+- `README.md`, `AI.md` and `CHANGELOG.md` no longer link to `AGENTS.md`, which
+  is no longer part of the repository
+
 ## [1.1.0] - 2026-12-29
 
 ### Added
